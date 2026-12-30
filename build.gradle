@@ -94,3 +94,7 @@ publishing {
         it.options.encoding = "UTF-8"
     }
 }
+
+tasks.withType(Test).configureEach {
+    failOnNoDiscoveredTests = false
+}
