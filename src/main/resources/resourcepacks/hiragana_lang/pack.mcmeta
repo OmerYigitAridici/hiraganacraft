@@ -1,0 +1,23 @@
+{
+  "pack": {
+    "pack_format": 55,
+    "description": "HiraganaCraft Japanese Language Pack"
+  },
+  "language": {
+    "ja_hira": {
+      "name": "にほんご (ひらがな)",
+      "region": "にほん",
+      "bidirectional": false
+    },
+    "ja_kanji_hira": {
+      "name": "日本語 (かんじ + ひらがな)",
+      "region": "にほん",
+      "bidirectional": false
+    },
+    "ja_roma": {
+      "name": "Nihongo (Romaji)",
+      "region": "Nihon",
+      "bidirectional": false
+    }
+  }
+}
