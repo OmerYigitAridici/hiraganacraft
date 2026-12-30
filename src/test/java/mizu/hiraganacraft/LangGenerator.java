@@ -1,4 +1,4 @@
-package com.hiraganacraft;
+package mizu.hiraganacraft;
 
 import com.atilika.kuromoji.ipadic.Token;
 import com.atilika.kuromoji.ipadic.Tokenizer;
@@ -21,8 +21,6 @@ import java.util.regex.Pattern;
 public class LangGenerator {
     // Hash for Minecraft 1.21.5 minecraft/lang/ja_jp.json
     private static final String JA_JP_HASH = "6a8392479bed44671fe068c2a258313d83a8d5d4";
-
-    // Output folder inside your Fabric mod
     private static final Path OUTPUT_DIR =
             Path.of("src/main/resources/resourcepacks/hiragana_lang/assets/minecraft/lang");
 
@@ -33,7 +31,6 @@ public class LangGenerator {
     private static final String HIRAGANA_COLOR = "§f";
     private static final String RESET_COLOR = "§r";
 
-    // Protects placeholders (%s, %1$s, %d, %.1f, %%), existing color codes (§a), and newlines
     private static final Pattern TOKEN_PATTERN =
             Pattern.compile("%(?:\\d+\\$)?[-+# 0,(]*\\d*(?:\\.\\d+)?[a-zA-Z%]|§[0-9a-fk-orA-FK-OR]|\\n");
 
@@ -122,7 +119,7 @@ public class LangGenerator {
             romaData.put(key, transformValue(val, Mode.ROMAJI));
         }
 
-        // Plain metadata keys (must stay uncolored)
+        // Plain metadata keys
         hiraData.put("language.name", "にほんご (ひらがな)");
         hiraData.put("language.region", "にほん");
         hiraData.put("language.code", "ja_hira");
@@ -208,12 +205,7 @@ public class LangGenerator {
         };
     }
 
-    /**
-     * Colors kanji red (§c), katakana blue (§9), and hiragana (+ furigana brackets) white (§f).
-     * Examples:
-     *   鉄(てつ)の剣(けん) -> §c鉄§f(てつ)の§c剣§f(けん)§r
-     *   ダイヤモンド(だいやもんど)の剣(けん) -> §9ダイヤモンド§f(だいやもんど)の§c剣§f(けん)§r
-     */
+    //Colors kanji red, katakana blue, and hiragana white.
     private static String colorizeChunk(String text) {
         StringBuilder sb = new StringBuilder(text.length() + 16);
         String activeColor = null;
@@ -230,7 +222,7 @@ public class LangGenerator {
             } else if (isHiragana(c)) {
                 targetColor = HIRAGANA_COLOR;
             } else if (c == 'ー') {
-                // Keep the long-vowel mark blue inside katakana and white inside hiragana
+
                 if (KATAKANA_COLOR.equals(activeColor) || HIRAGANA_COLOR.equals(activeColor)) {
                     targetColor = activeColor;
                 }
@@ -276,7 +268,7 @@ public class LangGenerator {
         for (Token token : TOKENIZER.tokenize(chunk)) {
             String surface = token.getSurface();
 
-            // Merge consecutive katakana tokens (e.g. レッド + ストーン -> レッドストーン(れっどすとーん))
+
             if (isPureKatakanaToken(surface, !katakanaBuf.isEmpty())) {
                 katakanaBuf.append(surface);
                 continue;
@@ -293,7 +285,7 @@ public class LangGenerator {
                     sb.append(annotateTokenWithFurigana(surface, hiraReading));
                 }
             } else if (containsKatakana(surface)) {
-                // Handles mixed tokens like サボる -> サボ(さぼ)る
+
                 sb.append(annotateKatakanaRuns(surface));
             } else {
                 sb.append(surface);
